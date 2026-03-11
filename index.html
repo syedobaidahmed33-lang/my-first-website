@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<!-- This tells the browser we're using modern HTML5 -->
+<html lang="en">
+
+<!-- The <head> section contains information ABOUT the page (not visible content) -->
+<!-- It includes the title, character encoding, and styles -->
+<head>
+  <meta charset="UTF-8">
+  <!-- This ensures special characters display correctly -->
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- This makes the page look good on mobile devices -->
+
+  <title>Japan - My Dream Travel Destination</title>
+  <!-- The <title> appears in the browser tab, not on the page itself -->
+
+  <!-- Google Fonts - importing a beautiful font called "Noto Serif JP" for headings -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+
+  <!-- The <style> section is where we write CSS to control how the page looks -->
+  <style>
+
+    /* CSS variables - reusable color values we can use throughout the page */
+    :root {
+      --red: #BC002D;      /* Japan's flag red */
+      --cream: #FDF6EC;    /* Warm off-white background */
+      --dark: #1a1a2e;     /* Dark text color */
+      --mid: #4a4a6a;      /* Medium grey for body text */
+      --border: #e8ddd0;   /* Subtle border color */
+    }
+
+    /* Reset default browser styles and set box-sizing */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* Style for the entire page body */
+    body {
+      background-color: var(--cream);
+      color: var(--dark);
+      font-family: 'Lato', sans-serif;
+      font-weight: 300;
+      line-height: 1.8;
+    }
+
+    /* ============ HEADER ============ */
+    /* The top banner of the page */
+    header {
+      background-color: var(--dark);
+      color: white;
+      text-align: center;
+      padding: 60px 20px 50px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Decorative circle in the header - inspired by Japan's flag */
+    header::before {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: var(--red);
+      opacity: 0.15;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    /* Japanese characters displayed above the main heading */
+    .japanese-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.2rem;
+      letter-spacing: 0.4em;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 12px;
+    }
+
+    /* The main page heading - <h1> is the most important heading */
+    h1 {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(2rem, 5vw, 3.5rem); /* Responsive font size */
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      position: relative;
+    }
+
+    /* Red underline accent below the h1 */
+    h1::after {
+      content: "";
+      display: block;
+      width: 60px;
+      height: 3px;
+      background: var(--red);
+      margin: 16px auto 0;
+    }
+
+    /* Subtitle text below the main heading */
+    .subtitle {
+      margin-top: 16px;
+      color: rgba(255,255,255,0.6);
+      font-size: 1rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* ============ NAVIGATION BAR ============ */
+    /* Links that help users jump to sections on the page */
+    nav {
+      background: white;
+      border-bottom: 2px solid var(--border);
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      position: sticky; /* Stays at top when you scroll */
+      top: 0;
+      z-index: 100;
+    }
+
+    /* Style for each navigation link */
+    nav a {
+      text-decoration: none;
+      color: var(--mid);
+      padding: 16px 24px;
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color 0.2s, border-bottom 0.2s;
+      border-bottom: 3px solid transparent;
+    }
+
+    /* Hover effect for nav links */
+    nav a:hover {
+      color: var(--red);
+      border-bottom: 3px solid var(--red);
+    }
+
+    /* ============ MAIN CONTENT AREA ============ */
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+
+    /* ============ SECTIONS ============ */
+    /* Each topic section on the page */
+    section {
+      margin-bottom: 60px;
+    }
+
+    /* Section headings (<h2>) - second-level headings */
+    h2 {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.6rem;
+      color: var(--dark);
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Red number badge next to section headings */
+    h2 .num {
+      background: var(--red);
+      color: white;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-family: 'Lato', sans-serif;
+      flex-shrink: 0;
+    }
+
+    /* Paragraph text styling */
+    p {
+      color: var(--mid);
+      font-size: 1.05rem;
+      margin-bottom: 16px;
+    }
+
+    /* ============ IMAGE ============ */
+    /* Styling for the main photo on the page */
+    .hero-image {
+      width: 100%;
+      height: 380px;
+      object-fit: cover; /* Crops image to fill space without distorting */
+      border-radius: 4px;
+      display: block;
+      margin-bottom: 24px;
+      border: 1px solid var(--border);
+    }
+
+    /* Caption below the image */
+    .image-caption {
+      text-align: center;
+      font-size: 0.85rem;
+      color: #999;
+      margin-top: -16px;
+      margin-bottom: 24px;
+      font-style: italic;
+    }
+
+    /* ============ LISTS ============ */
+    /* Unordered list (bullet points) */
+    ul {
+      list-style: none; /* Remove default bullets */
+      padding: 0;
+      margin-bottom: 16px;
+    }
+
+    /* Each list item */
+    ul li {
+      color: var(--mid);
+      padding: 8px 0 8px 28px;
+      position: relative;
+      border-bottom: 1px solid var(--border);
+      font-size: 1rem;
+    }
+
+    /* Custom red dash bullet */
+    ul li::before {
+      content: "—";
+      color: var(--red);
+      position: absolute;
+      left: 0;
+      font-weight: 700;
+    }
+
+    /* Ordered list (numbered) */
+    ol {
+      padding-left: 24px;
+      margin-bottom: 16px;
+    }
+
+    ol li {
+      color: var(--mid);
+      padding: 6px 0;
+      font-size: 1rem;
+    }
+
+    /* ============ FACTS GRID ============ */
+    /* A two-column card grid for quick facts */
+    .facts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    /* Individual fact card */
+    .fact-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--red);
+      padding: 20px;
+      border-radius: 2px;
+    }
+
+    /* Label inside a fact card */
+    .fact-card .label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #aaa;
+      margin-bottom: 6px;
+    }
+
+    /* Value inside a fact card */
+    .fact-card .value {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    /* ============ LINK STYLING ============ */
+    /* All hyperlinks on the page */
+    a {
+      color: var(--red);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-bottom 0.2s;
+    }
+
+    a:hover {
+      border-bottom: 1px solid var(--red);
+    }
+
+    /* A styled "button-like" call-to-action link */
+    .cta-link {
+      display: inline-block;
+      margin-top: 10px;
+      background: var(--red);
+      color: white !important;
+      padding: 12px 28px;
+      border-radius: 2px;
+      font-size: 0.9rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border-bottom: none !important;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .cta-link:hover {
+      background: #9a0024;
+      transform: translateY(-1px);
+    }
+
+    /* ============ FOOTER ============ */
+    footer {
+      text-align: center;
+      padding: 30px;
+      background: var(--dark);
+      color: rgba(255,255,255,0.4);
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+    }
+
+  </style>
+</head>
+
+<!-- The <body> contains everything visible on the page -->
+<body>
+
+  <!-- HEADER: The top banner section of the page -->
+  <header>
+    <p class="japanese-title">日本 · にほん</p>
+    <!-- This is the main title of the webpage - there should only be ONE h1 per page -->
+    <h1>Japan</h1>
+    <p class="subtitle">My Dream Travel Destination</p>
+  </header>
+
+  <!-- NAVIGATION: Links that jump to different sections of the page -->
+  <nav>
+    <a href="#about">About</a>
+    <a href="#highlights">Highlights</a>
+    <a href="#food">Food</a>
+    <a href="#facts">Facts</a>
+    <a href="#links">Learn More</a>
+  </nav>
+
+  <!-- MAIN: The primary content of the page -->
+  <main>
+
+    <!-- SECTION 1: About Japan -->
+    <section id="about">
+      <h2><span class="num">1</span> Why Japan?</h2>
+
+      <!-- This is a photograph of Japan - the src attribute points to the image URL -->
+      <!-- The alt attribute describes the image for screen readers and if the image fails to load -->
+      <img
+        class="hero-image"
+        src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Kitano_Tenman-g%C5%AB_shrine_in_Kyoto.jpg/1280px-Kitano_Tenman-g%C5%AB_shrine_in_Kyoto.jpg"
+        alt="A beautiful traditional shrine in Kyoto, Japan surrounded by trees"
+      >
+      <p class="image-caption">Kitano Tenman-gū Shrine, Kyoto — one of Japan's most famous historic landmarks.</p>
+
+      <!-- Paragraphs explain the topic of the page -->
+      <p>
+        Japan has fascinated me for as long as I can remember. It is a country where ancient temples stand
+        quietly beside neon-lit city streets, where the taste of a simple bowl of ramen feels like an art form,
+        and where every season brings a completely different kind of beauty.
+      </p>
+      <p>
+        From the snow-capped peak of Mount Fuji to the bamboo forests of Arashiyama, Japan feels like a place
+        that exists in its own category — deeply modern yet deeply rooted in tradition. One day, I hope to
+        experience it all firsthand.
+      </p>
+    </section>
+
+    <!-- SECTION 2: Top highlights - uses an UNORDERED LIST (bullet points, no specific order) -->
+    <section id="highlights">
+      <h2><span class="num">2</span> Places I Want to Visit</h2>
+      <p>Japan has so many incredible destinations. Here are the places I most want to see:</p>
+
+      <!-- Unordered list: used when the order of items doesn't matter -->
+      <ul>
+        <li><strong>Tokyo</strong> — The capital city, famous for its energy, food, and technology</li>
+        <li><strong>Kyoto</strong> — Ancient temples, geisha districts, and traditional tea ceremonies</li>
+        <li><strong>Hiroshima</strong> — A powerful and moving historical destination</li>
+        <li><strong>Osaka</strong> — Known as Japan's "kitchen" for its incredible street food</li>
+        <li><strong>Hakone</strong> — Hot springs and stunning views of Mount Fuji</li>
+        <li><strong>Nara</strong> — Where wild deer roam freely around ancient shrines</li>
+      </ul>
+    </section>
+
+    <!-- SECTION 3: Food - uses an ORDERED LIST (numbered, specific order/ranking) -->
+    <section id="food">
+      <h2><span class="num">3</span> Japanese Foods I Can't Wait to Try</h2>
+      <p>
+        Japanese cuisine is one of the most celebrated in the world. It focuses on fresh ingredients,
+        balance, and presentation. Here are my top 5 dishes to try, ranked by how excited I am:
+      </p>
+
+      <!-- Ordered list: used when the order/ranking matters -->
+      <ol>
+        <li><strong>Ramen</strong> — A rich noodle soup that varies by region (Sapporo, Tokyo, Hakata styles)</li>
+        <li><strong>Sushi & Sashimi</strong> — Fresh fish at its finest, ideally at a local counter restaurant</li>
+        <li><strong>Takoyaki</strong> — Crispy octopus balls from the streets of Osaka</li>
+        <li><strong>Wagyu Beef</strong> — Considered some of the finest beef in the world</li>
+        <li><strong>Matcha Desserts</strong> — Ice cream, cakes, and drinks made from green tea powder</li>
+      </ol>
+    </section>
+
+    <!-- SECTION 4: Quick facts grid -->
+    <section id="facts">
+      <h2><span class="num">4</span> Quick Facts</h2>
+      <p>A few interesting facts about Japan:</p>
+      <div class="facts-grid">
+        <div class="fact-card">
+          <div class="label">Capital</div>
+          <div class="value">Tokyo</div>
+        </div>
+        <div class="fact-card">
+          <div class="label">Population</div>
+          <div class="value">~125 Million</div>
+        </div>
+        <div class="fact-card">
+          <div class="label">Language</div>
+          <div class="value">Japanese</div>
+        </div>
+        <div class="fact-card">
+          <div class="label">Currency</div>
+          <div class="value">Yen (¥)</div>
+        </div>
+        <div class="fact-card">
+          <div class="label">Best Season</div>
+          <div class="value">Spring (Cherry Blossoms)</div>
+        </div>
+        <div class="fact-card">
+          <div class="label">Known For</div>
+          <div class="value">Technology & Tradition</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: External links - hyperlinks to other websites -->
+    <section id="links">
+      <h2><span class="num">5</span> Learn More About Japan</h2>
+      <p>
+        If you're interested in learning more about Japan, here are some great resources to explore:
+      </p>
+
+      <!-- These are <a> anchor tags — they create clickable links -->
+      <!-- The href attribute is the URL the link points to -->
+      <!-- target="_blank" opens the link in a new browser tab -->
+      <ul>
+        <li>
+          <a href="https://www.japan.travel/en/" target="_blank">Japan Tourism Official Website</a>
+          — The official travel guide with destinations, events, and trip planning tools
+        </li>
+        <li>
+          <a href="https://en.wikipedia.org/wiki/Japan" target="_blank">Japan on Wikipedia</a>
+          — A comprehensive overview of Japanese history, culture, and geography
+        </li>
+        <li>
+          <a href="https://www.nhk.or.jp/nhkworld/" target="_blank">NHK World</a>
+          — Japan's public broadcaster with documentaries, news, and cultural programs in English
+        </li>
+      </ul>
+
+      <!-- A styled call-to-action button-link -->
+      <a class="cta-link" href="https://www.japan.travel/en/" target="_blank">Plan a Trip to Japan →</a>
+    </section>
+
+  </main>
+
+  <!-- FOOTER: The bottom section of the page -->
+  <footer>
+    <p>Created for Lesson 4 – Assignment 2 &nbsp;·&nbsp; HTML &amp; CSS Practice Project</p>
+  </footer>
+
+</body>
+</html>
